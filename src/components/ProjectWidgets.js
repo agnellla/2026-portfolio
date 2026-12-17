@@ -91,9 +91,9 @@ export function PhoneGallery({ screens }) {
 
 /* ── ApexStrategy: linear model vs LightGBM, switchable metric ── */
 const DUEL = [
-  { key: "mae", label: "Average error", unit: "s", linear: 0.61, gbm: 0.672, dp: 3, note: "Mean absolute error on lap time, leave-one-race-out." },
-  { key: "worst", label: "Worst race", unit: "s", linear: 1.12, gbm: 2.11, dp: 2, note: "Error on the single worst held-out race." },
-  { key: "sd", label: "Stability", unit: "s", linear: 0.16, gbm: 0.35, dp: 2, note: "Spread of the error across races. Lower is steadier." },
+  { key: "mae", label: "Average error", unit: "s", linear: 0.61, gbm: 0.672, dp: 3, note: "How far off its lap-time predictions were, on average, for races it hadn’t seen." },
+  { key: "worst", label: "Worst race", unit: "s", linear: 1.12, gbm: 2.11, dp: 2, note: "Its error on the race it predicted worst." },
+  { key: "sd", label: "Consistency", unit: "s", linear: 0.16, gbm: 0.35, dp: 2, note: "How much its error jumped around from race to race." },
 ];
 
 export function ModelDuel() {
@@ -106,7 +106,7 @@ export function ModelDuel() {
   return (
     <div ref={ref} className="bg-slate-900 text-white rounded-2xl p-5 shadow-lg">
       <div className="flex items-center justify-between gap-3 mb-4">
-        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Model duel, 23 circuits, 25,429 laps</p>
+        <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Simple model vs complex model, 25,429 laps</p>
       </div>
       <div className="flex gap-1 mb-5 bg-white/5 p-1 rounded-xl" role="tablist" aria-label="Metric">
         {DUEL.map((d, idx) => (
@@ -122,7 +122,7 @@ export function ModelDuel() {
         ))}
       </div>
       {[
-        ["Linear model", m.linear, "bg-red-500", "Shipped"],
+        ["Simple model", m.linear, "bg-red-500", "The one I used"],
         ["LightGBM", m.gbm, "bg-slate-500", "Memorised races"],
       ].map(([name, v, c, tag]) => (
         <div key={name} className="mb-3">
@@ -146,12 +146,12 @@ export function ModelDuel() {
 export function ReplayGate() {
   const [ref, inView] = useInView({ threshold: 0.5 });
   const rows = [
-    ["2024", 17, "Season it was trained on"],
-    ["2025", 13, "Season it never saw"],
+    ["2024", 17, "Races it learned from"],
+    ["2025", 13, "Races it never saw"],
   ];
   return (
     <div ref={ref} className="bg-white border border-slate-200 rounded-2xl p-5">
-      <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Replay gate: rebuild 20 real races</p>
+      <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-3">Could it rebuild real races?</p>
       {rows.map(([yr, pass, sub], r) => (
         <div key={yr} className="mb-3 last:mb-0">
           <div className="flex justify-between items-baseline mb-1.5">
@@ -177,11 +177,11 @@ export function ReplayGate() {
 
 /* ── MakanReview: the five agents, click through, my part marked ── */
 const STAGES = [
-  { name: "Extract", mine: true, text: "Reads each review in English, Mandarin, Malay or Tamil and turns it into a structured record: topic, sentiment, dish, staff role and time slot, from a fixed topic vocabulary." },
-  { name: "Spot trends", text: "Flags a topic only after three straight weeks of rising complaints, so one bad day doesn't trigger an alarm." },
+  { name: "Extract", mine: true, text: "Reads each review in English, Mandarin, Malay or Tamil and notes what it’s about: the topic, the dish, the mood and the time of day." },
+  { name: "Spot trends", text: "Only raises a problem after three weeks in a row of rising complaints, so one bad day doesn't set off an alarm." },
   { name: "Suggest a fix", text: "Proposes one specific change, such as adding a runner to the 12:00 to 13:30 lunch service." },
   { name: "Draft replies", text: "Writes a reply to each reviewer in the language they wrote in." },
-  { name: "Brief the owner", text: "Sends a weekly Telegram brief with Approve and Reject buttons. Nothing goes out without the owner." },
+  { name: "Brief the owner", text: "Sends one weekly summary on Telegram with Approve and Reject buttons. Nothing goes out without the owner’s say." },
 ];
 
 export function ReviewPipeline() {
@@ -189,7 +189,7 @@ export function ReviewPipeline() {
   const s = STAGES[i];
   return (
     <div className="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-5">
-      <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-700/70 mb-3">Five agents, one weekly brief. Tap a step.</p>
+      <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-700/70 mb-3">How it works. Tap a step.</p>
       <ol className="flex flex-wrap items-center gap-1.5 mb-4">
         {STAGES.map((st, idx) => (
           <li key={st.name} className="flex items-center gap-1.5">

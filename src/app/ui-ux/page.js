@@ -23,19 +23,19 @@ export default function UiUxPage() {
       star: [
         {
           label: "Situation",
-          text: "Students juggle deadlines from every syllabus at once, and most planner apps answer with streaks, guilt or a paywall.",
+          text: "Students juggle deadlines from every module at once. Most planner apps answer with streaks, guilt or a paywall.",
         },
         {
           label: "Task",
-          text: "For the SMU BIA AI Lodge Hackathon 2026, design a planner that feels calm, and that a student can trust with their deadlines.",
+          text: "For the SMU BIA AI Lodge Hackathon 2026, I wanted a planner that feels calm and gets the deadlines right.",
         },
         {
           label: "Action",
-          text: "I read 138 recent one-to-four-star App Store reviews across six apps (49 mentioned paywalls), then wrote the product spec, UX spec and design system before building. The term became a walk along a path with cosy vegetable characters, a habit garden, a focus timer and a media cabin, and no streaks.",
+          text: "I read 138 low-rated App Store reviews of six planner apps (49 complained about paywalls). Then I planned the product and its design system before building. Your term becomes a walk along a path, with friendly vegetable characters, a habit garden and a focus timer. No streaks.",
         },
         {
           label: "Result",
-          text: "Built and shipped solo in about two weeks, live at patch-proj.vercel.app. Colours were checked for contrast, and every deadline the AI finds waits for the student to confirm it.",
+          text: "I designed and built it on my own in about two weeks, and it’s live. Colours are checked for readability, and you confirm every deadline the AI finds.",
         },
       ],
       phones: [
@@ -54,19 +54,19 @@ export default function UiUxPage() {
       star: [
         {
           label: "Situation",
-          text: "I was a member of the UI/UX team for Schematics 2025, a major annual tech event hosted by the Department of Informatics at Institut Teknologi Sepuluh Nopember (ITS).",
+          text: "Schematics is a big yearly tech event run by the Informatics department at ITS, my university in Indonesia. I was on the UI/UX team for its 2025 website.",
         },
         {
           label: "Task",
-          text: "I was responsible for designing high-impact web pages, including the Hero section, E-commerce shop, Webinar information, and Authentication flows.",
+          text: "I designed the key pages: the homepage, the merch shop, the webinar page and sign-in.",
         },
         {
           label: "Action",
-          text: "I analyzed the established design system and visual branding to identify opportunities for innovation. I collaborated with the Graphic Design team to request custom assets that pushed the boundaries of the event's visual identity, then iterated on designs through senior-led consultations to ensure strict adherence to brand guidelines.",
+          text: "I worked within the event's existing brand, asked the graphic design team for custom illustrations, and revised my pages with the senior designers.",
         },
         {
           label: "Result",
-          text: "Designed 6 website pages in Figma, including the hero, shop, webinar and sign-in flows, refined through senior design reviews before handing them to the developers.",
+          text: "Designed 6 pages in Figma and handed them to the developers to build.",
         },
       ],
       
@@ -85,19 +85,19 @@ export default function UiUxPage() {
       star: [
         {
           label: "Situation",
-          text: "I competed in a high-stakes UI/UX competition with a team of peers to solve modern challenges in the education field.",
+          text: "A team UI/UX competition about education.",
         },
         {
           label: "Task",
-          text: "We were tasked with brainstorming and designing a comprehensive web application from scratch, focusing on student productivity.",
+          text: "We had to design a web app from scratch that helps students study better.",
         },
         {
           label: "Action",
-          text: "I led the research phase by using various business frameworks to identify user pain points and define our value proposition. I then translated these insights into a design system, crafting a 6-page interface covering the home dashboard, task management, learning modules, and an integrated calendar.",
+          text: "I led the research into what students struggle with, then designed 6 screens: a dashboard, tasks, learning modules and a calendar.",
         },
         {
           label: "Result",
-          text: 'Accomplished a high-fidelity educational MVP as measured by positive feedback during usability testing for "ease of navigation," by doing thorough problem identification and framework-driven brand development.',
+          text: "A clickable, high-detail prototype. People who tested it said it was easy to find their way around.",
         },
       ],
       videoSrc: "/ui-ux/study-buddy.mp4",
@@ -111,19 +111,19 @@ export default function UiUxPage() {
       star: [
         {
           label: "Situation",
-          text: "I was part of the web development team for 'Sang Demonstran', a school theatrical production for a practical examination that needed a digital home.",
+          text: "My high school staged a play, Sang Demonstran: Gie, and it needed a website.",
         },
         {
           label: "Task",
-          text: "We needed to build an informational website to showcase play details and host a blog for cast members to document their practice journey.",
+          text: "Build a site with the play's details and a blog where the cast could share their rehearsals.",
         },
         {
           label: "Action",
-          text: "I brainstormed with the team to define the site structure and navigation for easy access to information. I designed visual elements in Adobe Illustrator and prototyped the layout before handing it off to the backend developers.",
+          text: "I planned the pages with the team, drew the visuals in Illustrator and mocked up the layout before the developers built it.",
         },
         {
           label: "Result",
-          text: "Successfully launched a comprehensive information hub that allowed cast members to share their experiences and the audience to learn about the production.",
+          text: "The site went live, with information for the audience and a blog for the cast.",
         },
       ],
       videoSrc: "/ui-ux/sang-demo.mp4",

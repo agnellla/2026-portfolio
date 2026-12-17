@@ -24,11 +24,11 @@ export default function GraphicPage() {
       vei: [
         {
           label: "Vision",
-          text: "Diverse-City is an SMU event run by SMU ICON. I designed its logo, a four-leaf clover, as the anchor for the whole identity.",
+          text: "Diverse-City is an SMU event run by SMU ICON. I designed its logo, a four-leaf clover, and built the look around it.",
         },
         {
           label: "Execution",
-          text: "Wrote the brand guidelines and made the collateral in Canva and Figma: maps, campus pieces, photobooth materials and an event-day story frame.",
+          text: "I wrote the brand guidelines and made the event materials in Canva and Figma: maps, photobooth pieces and an Instagram story frame.",
         },
         {
           label: "Impact",
@@ -50,15 +50,15 @@ export default function GraphicPage() {
       vei: [
         {
           label: "Vision",
-          text: "Introduced the 8th Executive Committee through a futuristic, high-contrast visual identity designed to resonate with the software development community.",
+          text: "Introduce the club's 8th Executive Committee with a bold, techy look that speaks to developers.",
         },
         {
           label: "Execution",
-          text: 'Blended software-inspired motifs, keyboard vectors, gear icons, and cursor elements, with vibrant gradient beams and color-mapped assets to create a "captivating" tech-forward aesthetic.',
+          text: "I used keyboards, gears and cursors with bright gradient beams, and refreshed the colour palette.",
         },
         {
           label: "Impact",
-          text: "Built the visual identity that introduced the 8th Executive Committee, plus a modular library of social and merchandise templates.",
+          text: "The new identity launched the committee, and I left a set of reusable templates for social posts and merch.",
         },
       ],
       items: [
@@ -85,15 +85,15 @@ export default function GraphicPage() {
       vei: [
         {
           label: "Vision",
-          text: 'Established a cohesive visual identity centered on the "Umbrella" concept (represented by ☂️), symbolizing an inclusive environment for all community partners across Indonesia while aligning with the national slogan, "Unleashing the Power of Connectivity".',
+          text: 'An "umbrella" theme: one welcoming home for partners across Indonesia, in line with the national slogan, "Unleashing the Power of Connectivity".',
         },
         {
           label: "Execution",
-          text: `Engineered a streamlined design workflow by developing accessible templates that accommodated team members with no prior Figma experience. These designs integrated modern "background blur" aesthetics to maintain high-end brand consistency, ensuring internal content remained professional and aligned with AIESEC's national digital presence.`,
+          text: "I made templates that teammates with no Figma experience could use, so every post still looked consistent.",
         },
         {
           label: "Impact",
-          text: "Ran the internal Instagram that links local committees across Indonesia: 10+ posts, covering both the design and the copy.",
+          text: "I ran the internal Instagram that links local branches across Indonesia: 10+ posts, both the design and the writing.",
         },
       ],
       items: [
@@ -137,15 +137,15 @@ export default function GraphicPage() {
       vei: [
         {
           label: "Vision",
-          text: 'Aimed for a "modern corporate" aesthetic using a signature purple-and-yellow palette to balance professional credibility with creative energy.',
+          text: "A modern, corporate look in purple and yellow: professional, but with energy.",
         },
         {
           label: "Execution",
-          text: 'Integrated vectorized illustrations of stationery and clocks with "Glassmorphism" (background blur) effects to create a sophisticated, multi-layered visual depth.',
+          text: "I mixed illustrations of stationery and clocks with soft, frosted-glass effects for depth.",
         },
         {
           label: "Impact",
-          text: "Led 4 designers and produced 30+ marketing assets in the purple-and-yellow identity.",
+          text: "I led 4 designers, and together we made 30+ marketing posts and materials.",
         },
       ],
       items: [
