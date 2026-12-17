@@ -9,15 +9,42 @@ import {
   Maximize2,
 } from "lucide-react";
 import Image from "next/image";
+import { Reveal } from "../../components/motion";
 
 export default function GraphicPage() {
   const [lightboxSrc, setLightboxSrc] = useState(null);
 
   const collections = [
     {
+      title: "SMU Diverse-City 2026",
+      role: "Marketing Team",
+      date: "May – Sep 2026",
+      color: "bg-emerald-50 text-emerald-600",
+      layoutType: "feed",
+      vei: [
+        {
+          label: "Vision",
+          text: "Diverse-City is an SMU event run by SMU ICON. I designed its logo, a four-leaf clover, as the anchor for the whole identity.",
+        },
+        {
+          label: "Execution",
+          text: "Wrote the brand guidelines and made the collateral in Canva and Figma: maps, campus pieces, photobooth materials and an event-day story frame.",
+        },
+        {
+          label: "Impact",
+          text: "The logo was used across campus.",
+        },
+      ],
+      items: [
+        { gallery: ["/gd/dc/dc-logo.webp"], alt: "Diverse-City four-leaf clover logo" },
+        { gallery: ["/gd/dc/dc-map.webp", "/gd/dc/dc-singapore.webp"], alt: "Diverse-City event collateral" },
+        { gallery: ["/gd/dc/dc-photobooth.webp", "/gd/dc/dc-filter.webp"], alt: "Diverse-City photobooth and story frame" },
+      ],
+    },
+    {
       title: "SMU .Hack",
       role: "Marketing Executive",
-      date: "2025 - Present",
+      date: "Sep 2025 – Sep 2026",
       color: "bg-purple-50 text-purple-600",
       layoutType: "feed",
       vei: [
@@ -31,7 +58,7 @@ export default function GraphicPage() {
         },
         {
           label: "Impact",
-          text: "Accomplished a comprehensive 14-slide digital campaign as measured by a 100% on-time delivery of executive branding, by doing an end-to-end overhaul of existing color palettes and asset libraries.",
+          text: "Built the visual identity that introduced the 8th Executive Committee, plus a modular library of social and merchandise templates.",
         },
       ],
       items: [
@@ -52,7 +79,7 @@ export default function GraphicPage() {
     {
       title: "AIESEC in Indonesia",
       role: "Internal Communication Specialist",
-      date: "2026",
+      date: "Aug 2025 – Feb 2026",
       color: "bg-orange-50 text-orange-600",
       layoutType: "feed",
       vei: [
@@ -66,7 +93,7 @@ export default function GraphicPage() {
         },
         {
           label: "Impact",
-          text: "Accomplished a high-visibility digital strategy resulting in 75,000+ content views across 8 carousel posts as measured by audience engagement metrics, by doing comprehensive content planning and managing cross-functional internal communications for local chapters nationwide.",
+          text: "Ran the internal Instagram that links local committees across Indonesia: 10+ posts, covering both the design and the copy.",
         },
       ],
       items: [
@@ -104,7 +131,7 @@ export default function GraphicPage() {
     {
       title: "StudentsxCEOs",
       role: "Creative Design Manager",
-      date: "2024 - 2025",
+      date: "2025",
       color: "bg-rose-50 text-rose-600",
       layoutType: "feed",
       vei: [
@@ -118,7 +145,7 @@ export default function GraphicPage() {
         },
         {
           label: "Impact",
-          text: "Accomplished the production of 30+ unique marketing assets as measured by zero missed deadlines and successful peer-review quality control, by doing cross-functional collaboration and lead design management.",
+          text: "Led 4 designers and produced 30+ marketing assets in the purple-and-yellow identity.",
         },
       ],
       items: [
@@ -242,7 +269,7 @@ function CollectionSection({ collection, onViewFull }) {
     );
 
   return (
-    <div className="space-y-8">
+    <Reveal className="space-y-8">
       <div className="flex flex-row justify-between items-end border-b border-slate-200 pb-4">
         <div>
           <h2 className="font-heading text-3xl text-slate-800 mb-2">
@@ -311,7 +338,7 @@ function CollectionSection({ collection, onViewFull }) {
           ))}
         </div>
       </div>
-    </div>
+    </Reveal>
   );
 }
 

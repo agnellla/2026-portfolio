@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useRef } from "react";
 import Link from "next/link";
 import {
   MapPin,
@@ -91,7 +92,7 @@ export default function Home() {
                     </span>
                   </div>
                   <span className="font-bold text-slate-700">
-                    SMU IS (Year 1)
+                    SMU IS (Year 2)
                   </span>
                 </div>
               </div>
@@ -132,10 +133,10 @@ export default function Home() {
           />
           <BentoCard
             href="/data"
-            title="Data"
-            label="Analytics"
+            title="Data & AI"
+            label="Builds"
             color="purple"
-            subtitle="Data analysis and insights"
+            subtitle="AI tools and data analysis"
             // ADDED: This uses a code-based component instead of an image
             customVisual={<DataVisual />} 
             extraClasses="translate-y-4 translate-x-4"
@@ -218,12 +219,48 @@ function BentoCard({ href, title, label, color, subtitle, visualSrc, customVisua
     ],
   };
   const [from, to, textColor, shadowColor] = colors[color];
+  const glow = {
+    blue: "rgba(96,165,250,0.28)",
+    purple: "rgba(192,132,252,0.28)",
+    rose: "rgba(251,113,133,0.26)",
+    green: "rgba(74,222,128,0.26)",
+  }[color];
+
+  // Tilt toward the pointer and light the spot under it. Written straight to
+  // CSS variables so moving the mouse never re-renders React.
+  const ref = useRef(null);
+  const onMove = (e) => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = el.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    el.style.setProperty("--rx", `${(0.5 - py) * 7}deg`);
+    el.style.setProperty("--ry", `${(px - 0.5) * 9}deg`);
+    el.style.setProperty("--mx", `${px * 100}%`);
+    el.style.setProperty("--my", `${py * 100}%`);
+  };
+  const onLeave = () => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.setProperty("--rx", "0deg");
+    el.style.setProperty("--ry", "0deg");
+  };
 
   return (
     <Link
+      ref={ref}
       href={href}
-      className="group relative rounded-[2.5rem] p-8 bg-gradient-to-br from-white/50 to-white/80 shadow-sm hover:shadow-2xl transition-all duration-500 overflow-hidden cursor-pointer border border-white/60 hover:bg-white/90 flex flex-col justify-between min-h-[280px]"
+      onPointerMove={onMove}
+      onPointerLeave={onLeave}
+      style={{ transform: "perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))" }}
+      className="group relative rounded-[2.5rem] p-8 bg-gradient-to-br from-white/50 to-white/80 shadow-sm hover:shadow-2xl transition-[box-shadow,background-color,transform] duration-300 ease-out overflow-hidden cursor-pointer border border-white/60 hover:bg-white/90 flex flex-col justify-between min-h-[280px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-400"
     >
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+        style={{ background: `radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), ${glow}, transparent 65%)` }}
+      ></div>
       <div className={`absolute inset-0 bg-gradient-to-br ${from} ${to} opacity-100 group-hover:opacity-0 transition-opacity duration-500`}></div>
       
       <div className="relative z-10 flex flex-col justify-between h-full pointer-events-none">

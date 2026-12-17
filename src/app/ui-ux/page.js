@@ -9,11 +9,43 @@ import {
   X,
 } from "lucide-react";
 import Image from "next/image";
+import { Reveal } from "../../components/motion";
 
 export default function UiUxPage() {
   const [lightboxSrc, setLightboxSrc] = useState(null);
 
   const projects = [
+    {
+      title: "Patch",
+      type: "AI Semester Planner",
+      role: "Solo Designer & Developer",
+      date: "Oct 2026",
+      star: [
+        {
+          label: "Situation",
+          text: "Students juggle deadlines from every syllabus at once, and most planner apps answer with streaks, guilt or a paywall.",
+        },
+        {
+          label: "Task",
+          text: "For the SMU BIA AI Lodge Hackathon 2026, design a planner that feels calm, and that a student can trust with their deadlines.",
+        },
+        {
+          label: "Action",
+          text: "I read 138 recent one-to-four-star App Store reviews across six apps (49 mentioned paywalls), then wrote the product spec, UX spec and design system before building. The term became a walk along a path with cosy vegetable characters, a habit garden, a focus timer and a media cabin, and no streaks.",
+        },
+        {
+          label: "Result",
+          text: "Built and shipped solo in about two weeks, live at patch-proj.vercel.app. Colours were checked for contrast, and every deadline the AI finds waits for the student to confirm it.",
+        },
+      ],
+      phones: [
+        "/projects/patch-welcome.webp",
+        "/projects/patch-garden.webp",
+        "/projects/patch-focus-timer-running.webp",
+      ],
+      link: "https://patch-proj.vercel.app",
+      tools: ["Design System", "UX Spec", "User Research"],
+    },
     {
       title: "Schematics 2025",
       type: "Event Website",
@@ -34,7 +66,7 @@ export default function UiUxPage() {
         },
         {
           label: "Result",
-          text: "Accomplished a cohesive, illustration-heavy web experience as measured by a 100% successful handoff rate to the backend team, by doing strategic asset integration and rigorous senior design reviews.",
+          text: "Designed 6 website pages in Figma, including the hero, shop, webinar and sign-in flows, refined through senior design reviews before handing them to the developers.",
         },
       ],
       
@@ -204,7 +236,7 @@ function ProjectCard({ project, onViewFull }) {
     );
 
   return (
-    <div className="group relative bg-white rounded-[3rem] p-8 border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-blue-50 transition-all duration-500">
+    <Reveal className="group relative bg-white rounded-[3rem] p-8 border border-slate-100 shadow-sm hover:shadow-xl hover:shadow-blue-50 transition-shadow duration-500">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <div className="order-2 lg:order-1 flex flex-col justify-center h-full">
           <div className="mb-2">
@@ -300,6 +332,33 @@ function ProjectCard({ project, onViewFull }) {
             </video>
           )}
 
+          {project.phones && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${project.title} live`}
+              className="group/phones absolute inset-0 flex items-center justify-center bg-gradient-to-br from-orange-50 to-amber-100"
+            >
+              {project.phones.map((src, idx) => {
+                const spread = ["-rotate-6 -translate-x-[85%] group-hover/phones:-translate-x-[110%] group-hover/phones:-rotate-[10deg]", "z-10 -translate-y-1 group-hover/phones:-translate-y-3", "rotate-6 translate-x-[85%] group-hover/phones:translate-x-[110%] group-hover/phones:rotate-[10deg]"][idx];
+                return (
+                  <div
+                    key={src}
+                    className={`absolute w-[26%] max-w-[150px] rounded-[1.4rem] bg-slate-900 p-1.5 shadow-xl transition-transform duration-500 ease-out ${spread}`}
+                  >
+                    <div className="relative w-full overflow-hidden rounded-[1.1rem]" style={{ aspectRatio: "860/1800" }}>
+                      <Image src={src} alt={`${project.title} screen ${idx + 1}`} fill sizes="150px" className="object-cover object-top" />
+                    </div>
+                  </div>
+                );
+              })}
+              <span className="absolute bottom-4 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-bold shadow-lg flex items-center gap-2 opacity-0 translate-y-2 group-hover/phones:opacity-100 group-hover/phones:translate-y-0 transition-all duration-300">
+                Open the live app ↗
+              </span>
+            </a>
+          )}
+
           {project.images && (
             <div
               className="w-full h-full relative"
@@ -345,6 +404,6 @@ function ProjectCard({ project, onViewFull }) {
           )}
         </div>
       </div>
-    </div>
+    </Reveal>
   );
 }
